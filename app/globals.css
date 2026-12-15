@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+ * Paleta — método da proporção áurea (@jorgedaweb) a partir da cor principal
+ * da marca, o dourado do logo #D1AA47 (H 43,0° · S 60,0% · V 82,0% em HSV):
+ *   destaque = matiz − 137,5° (43,0 → 265,5°) e brilho 95%  → #9652F2
+ *     violeta: é a luz da pista LED, usado só como luz (glow), nunca fundo.
+ *   claro    = saturação 61,8% e brilho 81%                 → #CFAA4F
+ *     praticamente o próprio dourado da marca — confirma a conta.
+ *   escuro   = brilho × 0,382 (82,0% → 31,3%)                → #50411B
+ *     bronze fechado, tinta dos filetes e textos sobre o papel.
+ * Cores reais do logo (amostradas do arquivo): preto #171816 e vermelho do
+ * "IMIGRAÇÃO" #9C2326 — o vermelho entra só como acento da casa da Cairú,
+ * e o seu tom claro pela mesma conta (S 61,8% · V 81%) é #CF4F52.
+ * Desvio documentado: o papel do convite (#F6EEDD) não sai da conta áurea —
+ * é o dourado clareado e dessaturado até virar papel de convite; sem ele o
+ * conceito "convite impresso" não existe e o site vira template escuro.
+ */
+@theme inline {
+  --color-tinta: #171816; /* preto real do logo */
+  --color-ouro: #d1aa47; /* dourado real do logo */
+  --color-ouro-claro: #cfaa4f; /* claro áureo */
+  --color-bronze: #50411b; /* escuro áureo */
+  --color-pista: #9652f2; /* destaque áureo — luz da pista */
+  --color-vinho: #9c2326; /* vermelho real do logo (Imigração) */
+  --color-vinho-claro: #cf4f52; /* claro áureo do vermelho */
+  --color-papel: #f6eedd; /* papel do convite (desvio documentado acima) */
+  --color-papel-fundo: #efe3c8;
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ouro);
+  color: var(--color-tinta);
+}
+
+/* Filete duplo do convite impresso: borda + linha interna afastada. */
+.moldura-convite {
+  border: 1px solid color-mix(in srgb, var(--color-bronze) 55%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--color-ouro) 70%, transparent);
+  outline-offset: 6px;
+}
+
+/* Selo serrilhado (carimbo do prêmio), só CSS. */
+.selo-serrilhado {
+  --r: 7px;
+  -webkit-mask:
+    radial-gradient(var(--r), transparent 98%, #000) round
+      calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r))
+      calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r))
+      calc(100% - 3 * var(--r));
+  mask:
+    radial-gradient(var(--r), transparent 98%, #000) round
+      calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r))
+      calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r))
+      calc(100% - 3 * var(--r));
+}
+
+input[type="range"] {
+  accent-color: var(--color-bronze);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
